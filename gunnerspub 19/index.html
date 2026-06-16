@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gunners Pub – Arsenal Fans Bar Žižkov</title>
+  <meta name="description" content="Gunners Pub – Arsenal fans bar na Žižkově. Pivo, destiláty, živé přenosy zápasů. Biskupcova 33, Praha 3. Otevřeno denně 16–22.">
+  <meta name="theme-color" content="#EF0107">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gunners Pub – Arsenal Fans Bar Žižkov">
+  <meta property="og:description" content="Sportovní bar pro pravé Gunners fanoušky. Živé přenosy, pivo, destiláty. Biskupcova 33, Praha 3.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./images/img_4140.webp">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./images/cannonArsenalLogo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- JSON-LD Structured Data (Google Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "Gunners Pub",
+    "description": "Arsenal fans bar ve Žižkově. Živé přenosy zápasů, pivo, destiláty.",
+    "image": "https://gunnerspub.cz/images/img_4140.webp",
+    "url": "https://gunnerspub.cz",
+    "telephone": "+420777120641",
+    "email": "marenda1@seznam.cz",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Biskupcova 33",
+      "addressLocality": "Praha 3",
+      "addressRegion": "Praha",
+      "postalCode": "13000",
+      "addressCountry": "CZ"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 50.0795,
+      "longitude": 14.4600
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "16:00", "closes": "22:00" }
+    ],
+    "servesCuisine": "Bar food",
+    "priceRange": "Kč"
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════
+     ANNOUNCEMENT BANNER (top bar - from Sheets)
+     ════════════════════════════════════════════ -->
+<div id="announceBanner" role="alert" aria-live="polite">
+  <div class="announce-bar type-info">
+    <span class="ann-type-badge">Info</span>
+    <span class="ann-text"></span>
+    <button class="ann-close" id="annClose" aria-label="Zavřít">×</button>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════ -->
+<nav id="mainNav" aria-label="Hlavní navigace">
+  <div class="wrap nav-inner">
+
+    <a href="#hero" class="nav-brand" aria-label="Gunners Pub — domů" style="color:#ffffff;text-decoration:none;">
+      <div class="nav-cannon" aria-hidden="true">
+        <img src="./images/cannonArsenalLogo.png" alt="">
+      </div>
+      <span class="nav-brand-name"><span class="nav-red" style="color:#EF0107;">Gunners</span><span class="nav-white" style="color:#ffffff;"> Pub</span></span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#hero"    data-i18n="nav.home">Domů</a></li>
+      <li><a href="#menu"    data-i18n="nav.menu">Menu</a></li>
+      <li><a href="#hours"   data-i18n="nav.hours">Otevírací doba</a></li>
+      <li><a href="#program" data-i18n="nav.program">Program</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Přepínač jazyka">
+        <button class="lang-btn" data-lang="cs" aria-label="Česky">CZ</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="nav-hamburger" id="hambBtn" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div><!-- /nav-inner -->
+
+</nav>
+
+<!-- Mobile menu panel — outside nav to avoid stacking context bleed -->
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobilní menu">
+  <a href="#hero"    data-i18n="nav.home">Domů</a>
+  <a href="#menu"    data-i18n="nav.menu">Menu</a>
+  <a href="#hours"   data-i18n="nav.hours">Otevírací doba</a>
+  <a href="#program" data-i18n="nav.program">Program</a>
+  <a href="#gallery" data-i18n="nav.gallery">Galerie</a>
+  <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════ -->
+<section id="hero" aria-label="Úvod">
+
+  <!-- Match Day Banner -->
+  <div id="matchdayBanner" aria-live="polite">
+    <div class="matchday-left">
+      <span class="matchday-live-dot" aria-hidden="true"></span>
+      <span class="matchday-label" data-i18n="matchday.label">Match Day</span>
+      <span class="matchday-text">Arsenal hraje dnes</span>
+    </div>
+    <a href="#contact" class="matchday-reserve" data-i18n="matchday.reserve">Rezervovat místo</a>
+  </div>
+
+  <!-- Photo slideshow -->
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active">
+      <img src="./images/img_4140.webp" alt="Gunners Pub — bar interiér" fetchpriority="high">
+    </div>
+    <div class="hero-slide portrait">
+      <img src="./images/img_4134.webp" alt="Výčep — točená piva" loading="lazy" decoding="async">
+    </div>
+    <div class="hero-slide">
+      <img src="./images/img_4130.webp" alt="Dresy Arsenal FC na stěně" loading="lazy" decoding="async">
+    </div>
+    <div class="hero-slide">
+      <img src="./images/img_4126.webp" alt="Zápasový den v Gunners Pub" loading="lazy" decoding="async">
+    </div>
+    <div class="hero-slide portrait">
+      <img src="./images/img_4128.webp" alt="Arsenal dres detail" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- Overlays -->
+  <div class="hero-overlay-left" aria-hidden="true"></div>
+  <div class="hero-overlay-bottom" aria-hidden="true"></div>
+  <div class="hero-overlay-top" aria-hidden="true"></div>
+
+  <!-- Arsenal watermark -->
+  <img src="./images/arsenalogo.png" class="hero-watermark" alt="" aria-hidden="true">
+
+  <!-- Red top line -->
+  <!-- Red top line removed - nav border-bottom handles this -->
+
+  <!-- Slider arrows -->
+  <button class="hero-arrow prev" aria-label="Předchozí snímek">&#8249;</button>
+  <button class="hero-arrow next" aria-label="Další snímek">&#8250;</button>
+
+  <!-- Slider dots -->
+  <div class="hero-dots" role="tablist" aria-label="Snímky">
+    <div class="hero-dot active" role="tab" aria-label="Snímek 1"></div>
+    <div class="hero-dot" role="tab" aria-label="Snímek 2"></div>
+    <div class="hero-dot" role="tab" aria-label="Snímek 3"></div>
+    <div class="hero-dot" role="tab" aria-label="Snímek 4"></div>
+    <div class="hero-dot" role="tab" aria-label="Snímek 5"></div>
+  </div>
+
+  <!-- Hero text content -->
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Biskupcova 33 · Praha 3 · Žižkov</p>
+        <h1 class="hero-h1">
+          <span data-i18n="hero.line1">Pivo, zápasy</span>
+          <span class="line-red" data-i18n="hero.line2">&amp; Arsenal</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">Sportovní bar pro pravé Gunners fanoušky. Na Žižkově od roku 2019.</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn-primary" data-i18n="hero.cta1">Zobrazit menu</a>
+          <a href="#program" class="btn-outline" data-i18n="hero.cta2">Program zápasů</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     INFO STRIP
+     ════════════════════════════════════════════ -->
+<div class="info-strip" aria-label="Rychlé informace">
+  <div class="wrap">
+    <div class="info-strip-inner">
+      <div class="info-strip-item">
+        <div class="info-icon" aria-hidden="true">🕓</div>
+        <div>
+          <div class="info-label">Otevírací doba</div>
+          <div class="info-value" data-i18n="info.hours">Po–Ne 16:00–22:00</div>
+        </div>
+      </div>
+      <div class="info-strip-item">
+        <div class="info-icon" aria-hidden="true">📍</div>
+        <div>
+          <div class="info-label">Adresa</div>
+          <div class="info-value" data-i18n="info.location">Žižkov, Praha 3</div>
+        </div>
+      </div>
+      <div class="info-strip-item">
+        <div class="info-icon" aria-hidden="true">📞</div>
+        <div>
+          <div class="info-label">Telefon</div>
+          <div class="info-value"><a href="tel:+420777120641">+420 777 120 641</a></div>
+        </div>
+      </div>
+      <div class="info-strip-item">
+        <div class="info-icon" aria-hidden="true">⚽</div>
+        <div>
+          <div class="info-label" data-i18n="info.since.label">Na Žižkově od</div>
+          <div class="info-value" data-i18n="info.since">roku 2019</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     STADIUM SCOREBOARD
+     ════════════════════════════════════════════ -->
+<section id="scoreboard" class="section section-dark" style="padding-top:36px; padding-bottom:48px;" aria-label="Scoreboard">
+  <div class="wrap">
+    <div class="scoreboard reveal" id="scoreboardWidget">
+      <!-- Rendered by JS -->
+      <div class="sb-no-fixture">Načítám program…</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     ABOUT
+     ════════════════════════════════════════════ -->
+<section id="about" class="section section-dark" aria-label="O nás">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-text reveal">
+        <p data-i18n="about.p1">Gunners Pub je místem, kde se setkávají skuteční fanoušci Arsenalu.</p>
+        <p data-i18n="about.p2">Zahraniční fanoušci jsou vítáni. Za každého match day je bar plný.</p>
+      </div>
+
+      <div class="about-photos reveal reveal-delay-1">
+        <div class="about-photo about-photo-main">
+          <img src="./images/img_4134.webp" alt="Výčep a atmosféra Gunners Pub" loading="lazy">
+          <div class="about-photo-overlay">
+            <span class="about-photo-overlay-icon" aria-hidden="true">🔍</span>
+          </div>
+        </div>
+        <div class="about-photo">
+          <img src="./images/img_4130.webp" alt="Dresy Arsenal na stěně" loading="lazy">
+          <div class="about-photo-overlay">
+            <span class="about-photo-overlay-icon" aria-hidden="true">🔍</span>
+          </div>
+        </div>
+        <div class="about-photo">
+          <img src="./images/img_4128.webp" alt="Arsenal dres" loading="lazy">
+          <div class="about-photo-overlay">
+            <span class="about-photo-overlay-icon" aria-hidden="true">🔍</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     MENU
+     ════════════════════════════════════════════ -->
+<section id="menu" class="section section-darker" aria-label="Menu">
+  <div class="wrap">
+
+    <div class="divider-cannon reveal" aria-hidden="true">
+      <div class="divider-cannon-icon">
+        <img src="./images/cannonArsenalLogo.png" alt="">
+      </div>
+    </div>
+
+    <span class="section-eyebrow reveal" data-i18n="menu.eyebrow">Ceník</span>
+    <h2 class="section-heading reveal reveal-delay-1" data-i18n="menu.title">Menu &amp; Nápoje</h2>
+
+    <div id="menuContainer" class="reveal reveal-delay-2">
+      <p class="menu-loading" data-i18n="menu.loading">Načítám menu…</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     HOURS + CONTACT
+     ════════════════════════════════════════════ -->
+<section id="hours" class="section section-dark" aria-label="Otevírací doba a kontakt">
+  <div class="wrap">
+
+    <div class="divider-cannon reveal" aria-hidden="true">
+      <div class="divider-cannon-icon">
+        <img src="./images/cannonArsenalLogo.png" alt="">
+      </div>
+    </div>
+
+    <span class="section-eyebrow reveal" data-i18n="hours.eyebrow">Kdy nás najdete</span>
+    <h2 class="section-heading reveal reveal-delay-1" data-i18n="hours.title">Otevírací doba</h2>
+
+    <div class="hours-grid" style="margin-top: 32px;">
+
+      <!-- Hours card -->
+      <div class="hours-card reveal reveal-delay-2">
+        <div class="hours-card-header">
+          <span aria-hidden="true">🕓</span>
+          <span class="hours-card-title" data-i18n="hours.card">Otevírací hodiny</span>
+        </div>
+        <div id="hoursBody">
+          <div class="hours-row"><span class="hours-day muted" data-i18n="hours.loading">Načítám…</span></div>
+        </div>
+        <p class="hours-note-text" data-i18n="hours.note">Zavírací doba se prodlužuje dle obsazenosti a programu.</p>
+      </div>
+
+      <!-- Contact card -->
+      <div class="contact-card reveal reveal-delay-3">
+        <div class="contact-card-header">
+          <span class="contact-card-title" data-i18n="contact.card">Rezervace &amp; kontakt</span>
+        </div>
+        <div class="contact-body">
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📞</div>
+            <div>
+              <div class="contact-label" data-i18n="contact.phone">Telefon</div>
+              <div class="contact-value"><a href="tel:+420777120641">+420 777 120 641</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">✉️</div>
+            <div>
+              <div class="contact-label" data-i18n="contact.email">E-mail</div>
+              <div class="contact-value"><a href="mailto:marenda1@seznam.cz">marenda1@seznam.cz</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div>
+              <div class="contact-label" data-i18n="contact.address">Adresa</div>
+              <div class="contact-value">Biskupcova 33, Praha 3 – Žižkov</div>
+              <div class="contact-label" style="margin-top:2px;" data-i18n="contact.tram">Zastávky: Biskupcova, Ohrada</div>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Biskupcova+33,+Praha+3"
+             class="map-btn" target="_blank" rel="noopener noreferrer"
+             data-i18n="contact.map">📍 Otevřít v mapách</a>
+          <iframe
+            class="map-embed"
+            loading="lazy"
+            title="Mapa Gunners Pub"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Biskupcova+33,+Praha+3&output=embed"
+            aria-label="Google Maps — Gunners Pub">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PROGRAM
+     ════════════════════════════════════════════ -->
+<section id="program" class="section section-darker" aria-label="Program zápasů">
+  <div class="wrap">
+
+    <div class="divider-cannon reveal" aria-hidden="true">
+      <div class="divider-cannon-icon">
+        <img src="./images/cannonArsenalLogo.png" alt="">
+      </div>
+    </div>
+
+    <span class="section-eyebrow reveal" data-i18n="program.eyebrow">Nadcházející zápasy</span>
+    <h2 class="section-heading reveal reveal-delay-1" data-i18n="program.title">Program</h2>
+
+    <ul id="programList" class="program-list reveal reveal-delay-2" aria-live="polite">
+      <li class="prog-empty" data-i18n="program.loading">Načítám program…</li>
+    </ul>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     GALLERY
+     ════════════════════════════════════════════ -->
+<section id="gallery" class="section section-dark" aria-label="Galerie">
+  <div class="wrap">
+
+    <div class="divider-cannon reveal" aria-hidden="true">
+      <div class="divider-cannon-icon">
+        <img src="./images/cannonArsenalLogo.png" alt="">
+      </div>
+    </div>
+
+    <span class="section-eyebrow reveal" data-i18n="gallery.eyebrow">Atmosféra baru</span>
+    <h2 class="section-heading reveal reveal-delay-1" data-i18n="gallery.title">Galerie</h2>
+
+    <div class="gallery-grid reveal reveal-delay-2">
+      <div class="gallery-item" data-src="./images/img_4140.webp" role="button" tabindex="0" aria-label="Otevřít fotografii 1">
+        <img src="./images/img_4140.webp" alt="Gunners Pub — bar" loading="lazy">
+        <div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-icon">🔍</span></div>
+      </div>
+      <div class="gallery-item" data-src="./images/img_4134.webp" role="button" tabindex="0" aria-label="Otevřít fotografii 2">
+        <img src="./images/img_4134.webp" alt="Výčep Gunners Pub" loading="lazy">
+        <div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-icon">🔍</span></div>
+      </div>
+      <div class="gallery-item" data-src="./images/img_4130.webp" role="button" tabindex="0" aria-label="Otevřít fotografii 3">
+        <img src="./images/img_4130.webp" alt="Dresy Arsenal na stěně" loading="lazy">
+        <div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-icon">🔍</span></div>
+      </div>
+      <div class="gallery-item" data-src="./images/img_4126.webp" role="button" tabindex="0" aria-label="Otevřít fotografii 4">
+        <img src="./images/img_4126.webp" alt="Točená piva" loading="lazy">
+        <div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-icon">🔍</span></div>
+      </div>
+      <div class="gallery-item" data-src="./images/img_4128.webp" role="button" tabindex="0" aria-label="Otevřít fotografii 5">
+        <img src="./images/img_4128.webp" alt="Arsenal dres detail" loading="lazy">
+        <div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-icon">🔍</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span>Gunners</span> Pub</div>
+        <div class="footer-tagline" data-i18n="footer.tagline">Emirates spirit on Žižkov</div>
+      </div>
+      <div class="footer-copy">
+        © <span id="footerYear"></span> Gunners Pub · Biskupcova 33, Praha 3
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     LIGHTBOX
+     ════════════════════════════════════════════ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Prohlížeč fotografií">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Zavřít">×</button>
+  <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Předchozí">&#8249;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Fotografie z Gunners Pub">
+  <button class="lightbox-arrow next" id="lightboxNext" aria-label="Další">&#8250;</button>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     POPUP MODAL (Speciální zpráva)
+     ════════════════════════════════════════════ -->
+<div id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+  <div class="popup-box">
+    <div class="popup-header">
+      <div class="popup-title" id="popupTitle">
+        <span aria-hidden="true">📢</span>
+        <span data-i18n="popup.title">Důležitá zpráva</span>
+      </div>
+      <button class="popup-close" id="popupClose" aria-label="Zavřít zprávu">×</button>
+    </div>
+    <div class="popup-body" style="position:relative;">
+      <img src="./images/cannonArsenalLogo.png" class="popup-cannon" alt="" aria-hidden="true">
+      <p class="popup-message" id="popupMessage"></p>
+      <a href="#" class="popup-cta" id="popupCta" style="display:none;"></a>
+      <button class="popup-skip" id="popupSkip" data-i18n="popup.close">Zavřít</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- JS -->
+<script src="./js/main.js"></script>
+
+</body>
+</html>
